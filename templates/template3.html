@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ name }} - Resume</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; margin: 0; color: #1e1e1e; }
+    .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+    .sidebar { background: #0f2a43; color: #fff; padding: 24px; }
+    .content { padding: 24px 30px; }
+    h1 { margin-top: 0; }
+    h2 { margin-top: 22px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    .tag { display: inline-block; background: #184f77; color: #fff; padding: 4px 8px; margin: 3px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>{{ name }}</h1>
+      <p>{{ email }}</p>
+      <p>{{ phone }}</p>
+      <p>{{ linkedin }}</p>
+
+      <h2>Skills</h2>
+      {% for skill in skills %}
+      <span class="tag">{{ skill }}</span>
+      {% endfor %}
+
+      <h2>Education</h2>
+      {% for edu in education %}
+      <p><strong>{{ edu.degree }}</strong><br>{{ edu.institution }}<br>{{ edu.year }}</p>
+      {% endfor %}
+    </aside>
+
+    <main class="content">
+      <h2>Summary</h2>
+      <p>{{ summary }}</p>
+
+      <h2>Experience</h2>
+      {% for exp in experience %}
+      <p><strong>{{ exp.role }}</strong> - {{ exp.company }} ({{ exp.duration }})</p>
+      <ul>
+        {% for item in exp.responsibilities %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+
+      <h2>Projects</h2>
+      {% for project in projects %}
+      <p><strong>{{ project.title }}</strong></p>
+      <p>{{ project.description }}</p>
+      <p><em>{{ project.technologies | join(", ") }}</em></p>
+      {% endfor %}
+    </main>
+  </div>
+</body>
+</html>

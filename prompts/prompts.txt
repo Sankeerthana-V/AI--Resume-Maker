@@ -1,0 +1,16 @@
+Generate an ATS optimized resume.
+
+Return ONLY valid JSON matching this structure:
+
+name
+email
+phone
+linkedin
+summary
+skills
+education
+experience
+projects
+
+Use keywords from the job description to optimize the resume.
+

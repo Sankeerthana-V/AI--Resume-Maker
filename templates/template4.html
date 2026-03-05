@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ name }} - Resume</title>
+  <style>
+    body { font-family: Verdana, sans-serif; margin: 20px; background: #fafafa; color: #222; }
+    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 22px; max-width: 980px; margin: 0 auto; }
+    h1 { margin-bottom: 0; }
+    .sub { color: #666; margin-top: 4px; }
+    h2 { margin-top: 20px; color: #0f4c81; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>{{ name }}</h1>
+    <p class="sub">{{ email }} | {{ phone }} | {{ linkedin }}</p>
+
+    <h2>Profile</h2>
+    <p>{{ summary }}</p>
+
+    <div class="split">
+      <section>
+        <h2>Skills</h2>
+        <ul>
+          {% for skill in skills %}
+          <li>{{ skill }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>Education</h2>
+        {% for edu in education %}
+        <p>{{ edu.degree }}<br>{{ edu.institution }} ({{ edu.year }})</p>
+        {% endfor %}
+      </section>
+    </div>
+
+    <h2>Experience</h2>
+    {% for exp in experience %}
+    <p><strong>{{ exp.role }}</strong> - {{ exp.company }} | {{ exp.duration }}</p>
+    <ul>
+      {% for item in exp.responsibilities %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+
+    <h2>Projects</h2>
+    {% for project in projects %}
+    <p><strong>{{ project.title }}</strong>: {{ project.description }}</p>
+    <p><em>Tech:</em> {{ project.technologies | join(", ") }}</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
